@@ -1,7 +1,10 @@
 #!/bin/bash
-# GEKI TV — loop 24h: toca os vídeos de /app/videos em sequência, sem parar,
-# vídeos remotos (VIDEO_URLS, vários; ou VIDEO_URL, um só), e empurra via RTMP
-# local para o Nginx gerar o HLS.
+# GEKI TV — loop 24h: toca cada vídeo separadamente, um depois do outro,
+# repetindo sem parar, e empurra via RTMP local para o Nginx gerar o HLS.
+# Fontes, nesta ordem: VIDEO_URLS (várias URLs remotas), VIDEO_URL (uma),
+# ou arquivos locais de /app/videos.
+# Sem concat: um ffmpeg por vídeo. O concat com URLs remotas do Drive
+# falhava e derrubava o canal; vídeo a vídeo é mais firme.
 set -u
 
 STREAM_KEY="${STREAM_KEY:-geki}"
@@ -11,59 +14,13 @@ VIDEO_URLS="${VIDEO_URLS:-}"
 # Marca d'água (logo transparente) no canto superior direito, igual canal de TV.
 LOGO_FILE="${LOGO_FILE:-/app/logo-geki.png}"
 RTMP_URL="rtmp://127.0.0.1:1935/live/${STREAM_KEY}"
-LIST_FILE="/tmp/geki-playlist.txt"
 
-build_list() {
-  : > "$LIST_FILE"
-  # Ordem alfabética = ordem da programação. Nomeie 01-..., 02-... para controlar.
-  find "$VIDEO_DIR" -maxdepth 1 -type f \( -iname '*.mp4' -o -iname '*.mkv' -o -iname '*.mov' -o -iname '*.webm' \) \
-    | sort | while IFS= read -r f; do
-      printf "file '%s'\n" "$(echo "$f" | sed "s/'/'\\\\''/g")" >> "$LIST_FILE"
-    done
-}
+# Transmite UM vídeo (URL remota ou arquivo local) do início ao fim.
+# -re = velocidade real (igual TV). Reencoda para 720p30 p/ padronizar.
+play_one() {
+  local src="$1"
+  echo "[geki-loop] Tocando: $src"
 
-build_url_list() {
-  : > "$LIST_FILE"
-  # VIDEO_URLS: URLs separadas por vírgula ou quebra de linha, na ordem da grade.
-  printf '%s\n' "$VIDEO_URLS" | tr ',' '\n' | while IFS= read -r u; do
-    u="$(printf '%s' "$u" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
-    [ -n "$u" ] && printf "file '%s'\n" "$(printf '%s' "$u" | sed "s/'/'\\\\''/g")" >> "$LIST_FILE"
-  done
-}
-
-while true; do
-  if [ -n "$VIDEO_URLS" ]; then
-    # Vários vídeos remotos em sequência, loop infinito da grade inteira.
-    build_url_list
-    if [ -s "$LIST_FILE" ]; then
-      echo "[geki-loop] Vídeos remotos (VIDEO_URLS):"
-      cat "$LIST_FILE"
-      INPUT_ARGS=(-re -stream_loop -1 -protocol_whitelist file,http,https,tcp,tls,crypto -f concat -safe 0 -i "$LIST_FILE")
-    else
-      echo "[geki-loop] VIDEO_URLS vazia após limpeza — aguardando 30s..."
-      sleep 30; continue
-    fi
-  elif [ -n "$VIDEO_URL" ]; then
-    # Vídeo remoto (link direto MP4, ex.: Google Drive): toca esse único
-    # vídeo em loop infinito, sem precisar guardar o arquivo no servidor.
-    echo "[geki-loop] Vídeo remoto (VIDEO_URL): $VIDEO_URL"
-    INPUT_ARGS=(-re -stream_loop -1 -i "$VIDEO_URL")
-  else
-    build_list
-    if [ ! -s "$LIST_FILE" ]; then
-      echo "[geki-loop] Nenhum vídeo em $VIDEO_DIR — aguardando 30s..."
-      sleep 30
-      continue
-    fi
-
-    echo "[geki-loop] Programação:"
-    cat "$LIST_FILE"
-    INPUT_ARGS=(-re -stream_loop -1 -f concat -safe 0 -i "$LIST_FILE")
-  fi
-
-  echo "[geki-loop] Transmitindo para $RTMP_URL"
-
-  # -re = velocidade real (igual TV). Reencoda para 720p p/ padronizar os vídeos.
   # Marca d'água: logo transparente de 140px no canto superior direito,
   # com leve transparência (85% de opacidade), igual canal de TV.
   if [ -f "$LOGO_FILE" ]; then
@@ -75,16 +32,60 @@ while true; do
     FILTER="[0:v]scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p[v]"
   fi
 
+  # -map "0:a:0?" = só a primeira faixa de áudio, se houver. Vídeo com
+  # dois áudios (ex.: dublado + original) não quebra a transmissão.
   ffmpeg -hide_banner -loglevel warning \
-    "${INPUT_ARGS[@]}" \
+    -re -i "$src" \
     "${LOGO_ARGS[@]}" \
     -filter_complex "$FILTER" \
-    -map "[v]" -map "0:a?" \
+    -map "[v]" -map "0:a:0?" \
     -c:v libx264 -preset veryfast -b:v 2500k -maxrate 2500k -bufsize 5000k \
     -g 60 -keyint_min 60 -sc_threshold 0 \
     -c:a aac -b:a 128k -ar 44100 -ac 2 \
     -f flv "$RTMP_URL"
+}
 
-  echo "[geki-loop] ffmpeg parou, reiniciando em 5s..."
-  sleep 5
+while true; do
+  # Monta a grade desta volta: lista de vídeos na ordem de exibição.
+  PLAYLIST=()
+
+  if [ -n "$VIDEO_URLS" ]; then
+    # VIDEO_URLS: URLs separadas por vírgula ou quebra de linha, na ordem da grade.
+    while IFS= read -r u; do
+      u="$(printf '%s' "$u" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+      [ -n "$u" ] && PLAYLIST+=("$u")
+    done <<EOF
+$(printf '%s\n' "$VIDEO_URLS" | tr ',' '\n')
+EOF
+  elif [ -n "$VIDEO_URL" ]; then
+    PLAYLIST+=("$VIDEO_URL")
+  else
+    # Arquivos locais em ordem alfabética = ordem da programação.
+    # Nomeie 01-..., 02-... para controlar.
+    while IFS= read -r f; do
+      [ -n "$f" ] && PLAYLIST+=("$f")
+    done <<EOF
+$(find "$VIDEO_DIR" -maxdepth 1 -type f \( -iname '*.mp4' -o -iname '*.mkv' -o -iname '*.mov' -o -iname '*.webm' \) | sort)
+EOF
+  fi
+
+  if [ "${#PLAYLIST[@]}" -eq 0 ]; then
+    echo "[geki-loop] Nenhum vídeo na grade — aguardando 30s..."
+    sleep 30
+    continue
+  fi
+
+  echo "[geki-loop] Grade (${#PLAYLIST[@]} vídeo(s)), transmitindo para $RTMP_URL"
+  printf '[geki-loop]   %s\n' "${PLAYLIST[@]}"
+
+  # Um ffmpeg por vídeo, um depois do outro. Se um falhar (link fora do
+  # ar, arquivo ruim), pula para o próximo em vez de derrubar o canal.
+  for src in "${PLAYLIST[@]}"; do
+    if ! play_one "$src"; then
+      echo "[geki-loop] Falhou: $src — pulando para o próximo em 5s..."
+      sleep 5
+    fi
+  done
+
+  echo "[geki-loop] Fim da grade, repetindo..."
 done
