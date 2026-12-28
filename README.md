@@ -43,12 +43,14 @@ A ordem de exibição é a ordem alfabética dos nomes.
 > já ignora `videos/*.mp4`. Opções: vídeos curtos/leves, **Git LFS**, ou subir
 > os vídeos num **volume do Railway** e apontar `VIDEO_DIR` para ele.
 
-**Alternativa sem guardar arquivo no servidor — `VIDEO_URL`:**
-se você já tem o vídeo hospedado com um **link direto MP4** (por exemplo, um
-arquivo público do Google Drive), defina a variável `VIDEO_URL` no Railway
-(Settings → Variables) com esse link. A GEKI toca esse único vídeo em loop
-24h, lendo direto da URL — não ocupa espaço no Railway nem no GitHub.
-Se `VIDEO_URL` não estiver definida, ela volta a tocar os arquivos locais
+**Alternativa sem guardar arquivo no servidor — `VIDEO_URLS` / `VIDEO_URL`:**
+se você já tem os vídeos hospedados com **links diretos MP4** (por exemplo,
+arquivos públicos do Google Drive), defina a variável `VIDEO_URLS` no Railway
+(Settings → Variables) com os links **separados por vírgula ou quebra de
+linha**, na ordem da grade. A GEKI toca um depois do outro e repete a grade
+inteira em loop 24h, lendo direto das URLs — não ocupa espaço no Railway
+nem no GitHub. Para um vídeo só, `VIDEO_URL` continua funcionando.
+Se nenhuma das duas estiver definida, ela volta a tocar os arquivos locais
 de `videos/` em sequência, como antes.
 
 ### 2. Suba o código no GitHub
@@ -71,8 +73,9 @@ git push -u origin main
    - `PUBLIC_URL` = `https://SEU-DOMINIO.up.railway.app` (gera a playlist IPTV pronta)
    - `STREAM_KEY` = `geki` (opcional; é o nome do canal no link `.m3u8`)
    - `LOOP_ENABLED` = `1` (opcional; `0` desliga o loop p/ transmitir via OBS)
-   - `VIDEO_URL` = link direto MP4 (opcional; se definida, toca esse vídeo
-     remoto em loop em vez dos arquivos de `videos/`)
+   - `VIDEO_URLS` = links diretos MP4 separados por vírgula ou quebra de
+     linha (opcional; tocam em sequência em loop em vez dos arquivos de
+     `videos/`). `VIDEO_URL` = um único link, também aceito.
 4. Aguarde o deploy ficar verde e abra o domínio: o player deve começar a tocar
    em alguns segundos (o HLS leva ~10–20s para gerar os primeiros pedaços).
 
@@ -139,7 +142,8 @@ com 7 dias de guia pela frente. Para testar no computador:
 | `LOOP_ENABLED` | `1` | `1` toca `videos/` em loop; `0` espera transmissão externa |
 | `PUBLIC_URL` | — | Domínio público; gera a `playlist.m3u` (com link do EPG) e o ícone do `epg.xml` com o link certo |
 | `VIDEO_DIR` | `/app/videos` | Pasta dos vídeos (útil com volume do Railway) |
-| `VIDEO_URL` | — | Link direto MP4 de vídeo remoto (ex.: Google Drive); se definida, toca esse vídeo em loop 24h em vez de `videos/` |
+| `VIDEO_URLS` | — | Links diretos MP4 separados por vírgula ou quebra de linha; tocam em sequência em loop 24h em vez de `videos/` |
+| `VIDEO_URL` | — | Um único link direto MP4 remoto; alternativa ao `VIDEO_URLS` |
 
 ## Testar localmente (com Docker)
 ```bash
