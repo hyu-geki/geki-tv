@@ -1,0 +1,54 @@
+#!/bin/bash
+# GEKI TV — loop 24h: toca os vídeos de /app/videos em sequência, sem parar,
+# ou um único vídeo remoto (VIDEO_URL), e empurra o resultado via RTMP
+# local para o Nginx gerar o HLS.
+set -u
+
+STREAM_KEY="${STREAM_KEY:-geki}"
+VIDEO_DIR="${VIDEO_DIR:-/app/videos}"
+VIDEO_URL="${VIDEO_URL:-}"
+RTMP_URL="rtmp://127.0.0.1:1935/live/${STREAM_KEY}"
+LIST_FILE="/tmp/geki-playlist.txt"
+
+build_list() {
+  : > "$LIST_FILE"
+  # Ordem alfabética = ordem da programação. Nomeie 01-..., 02-... para controlar.
+  find "$VIDEO_DIR" -maxdepth 1 -type f \( -iname '*.mp4' -o -iname '*.mkv' -o -iname '*.mov' -o -iname '*.webm' \) \
+    | sort | while IFS= read -r f; do
+      printf "file '%s'\n" "$(echo "$f" | sed "s/'/'\\\\''/g")" >> "$LIST_FILE"
+    done
+}
+
+while true; do
+  if [ -n "$VIDEO_URL" ]; then
+    # Vídeo remoto (link direto MP4, ex.: Google Drive): toca esse único
+    # vídeo em loop infinito, sem precisar guardar o arquivo no servidor.
+    echo "[geki-loop] Vídeo remoto (VIDEO_URL): $VIDEO_URL"
+    INPUT_ARGS=(-re -stream_loop -1 -i "$VIDEO_URL")
+  else
+    build_list
+    if [ ! -s "$LIST_FILE" ]; then
+      echo "[geki-loop] Nenhum vídeo em $VIDEO_DIR — aguardando 30s..."
+      sleep 30
+      continue
+    fi
+
+    echo "[geki-loop] Programação:"
+    cat "$LIST_FILE"
+    INPUT_ARGS=(-re -stream_loop -1 -f concat -safe 0 -i "$LIST_FILE")
+  fi
+
+  echo "[geki-loop] Transmitindo para $RTMP_URL"
+
+  # -re = velocidade real (igual TV). Reencoda para 720p p/ padronizar os vídeos.
+  ffmpeg -hide_banner -loglevel warning \
+    "${INPUT_ARGS[@]}" \
+    -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p" \
+    -c:v libx264 -preset veryfast -b:v 2500k -maxrate 2500k -bufsize 5000k \
+    -g 60 -keyint_min 60 -sc_threshold 0 \
+    -c:a aac -b:a 128k -ar 44100 -ac 2 \
+    -f flv "$RTMP_URL"
+
+  echo "[geki-loop] ffmpeg parou, reiniciando em 5s..."
+  sleep 5
+done
