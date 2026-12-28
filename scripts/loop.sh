@@ -34,13 +34,20 @@ play_one() {
 
   # -map "0:a:0?" = só a primeira faixa de áudio, se houver. Vídeo com
   # dois áudios (ex.: dublado + original) não quebra a transmissão.
+  # Keyframe a cada 2s (30fps => GOP de 60): o Nginx só corta fragmento
+  # HLS em keyframe, então sem isso o fragmento estica (já vimos 50s) e
+  # o player trava. -g/-keyint_min/-sc_threshold fixam o GOP em frames e
+  # -force_key_frames garante o corte por TEMPO mesmo se os timestamps
+  # da fonte vierem irregulares. -r 30 + fps_mode cfr mantêm saída CFR.
   ffmpeg -hide_banner -loglevel warning \
     -re -i "$src" \
     "${LOGO_ARGS[@]}" \
     -filter_complex "$FILTER" \
     -map "[v]" -map "0:a:0?" \
     -c:v libx264 -preset veryfast -b:v 2500k -maxrate 2500k -bufsize 5000k \
+    -r 30 -fps_mode cfr \
     -g 60 -keyint_min 60 -sc_threshold 0 \
+    -force_key_frames "expr:gte(t,n_forced*2)" \
     -c:a aac -b:a 128k -ar 44100 -ac 2 \
     -f flv "$RTMP_URL"
 }
