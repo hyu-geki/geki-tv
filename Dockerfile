@@ -10,6 +10,8 @@ COPY scripts/entrypoint.sh /app/entrypoint.sh
 COPY scripts/loop.sh /app/loop.sh
 COPY scripts/generate_epg.py /app/generate_epg.py
 COPY epg/ /app/epg/
+# Logo transparente: marca d'água do loop (public/ já leva a cópia p/ o site)
+COPY logo-geki.png /app/logo-geki.png
 COPY public/ /app/public/
 COPY playlist.m3u /app/public/playlist.m3u
 # Vídeos originais do canal (coloque os .mp4 em videos/ antes do deploy)

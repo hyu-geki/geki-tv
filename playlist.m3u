@@ -2,5 +2,5 @@
 # Troque SEU-DOMINIO pelo domínio público do Railway (ex.: geki-tv-production.up.railway.app)
 # Ou defina a variável PUBLIC_URL no Railway que esta playlist é gerada sozinha,
 # já com o link do canal e do EPG (guia de programação) certos.
-#EXTINF:-1 tvg-id="geki" tvg-name="GEKI" tvg-logo="https://SEU-DOMINIO/logo-geki.jpg" group-title="Animação",GEKI ゲキ
+#EXTINF:-1 tvg-id="geki" tvg-name="GEKI" tvg-logo="https://SEU-DOMINIO/logo-geki.png" group-title="Animação",GEKI ゲキ
 https://SEU-DOMINIO/hls/geki.m3u8
