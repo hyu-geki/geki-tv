@@ -1,0 +1,82 @@
+{
+    "_comentario": "GRADE DO EPG DA GEKI TV — troque os nomes, horários e descrições do jeito que você quiser. Os horários usam o formato 24h (HH:MM) e a grade se repete todo dia. Depois de editar, faça um novo deploy/restart no Railway para o epg.xml ser gerado de novo.",
+    "canal": {
+        "id": "geki",
+        "logo": "/logo-geki.jpg",
+        "nome": "GEKI ゲキ"
+    },
+    "dias_gerados": 7,
+    "fuso": "-0300",
+    "programas": [
+        {
+            "categoria": "Animação",
+            "descricao": "Programação provisória da madrugada. Troque este nome e esta descrição no arquivo epg/grade.json.",
+            "fim": "06:00",
+            "inicio": "00:00",
+            "titulo": "GEKI Madrugada Anime"
+        },
+        {
+            "categoria": "Infantil",
+            "descricao": "Desenhos para começar o dia na GEKI. Nome provisório — edite em epg/grade.json.",
+            "fim": "08:00",
+            "inicio": "06:00",
+            "titulo": "GEKI Kids"
+        },
+        {
+            "categoria": "Animação",
+            "descricao": "A Miki, personagem original de cabelo rosa, nas manhãs da GEKI. Nome provisório — edite em epg/grade.json.",
+            "fim": "10:00",
+            "inicio": "08:00",
+            "titulo": "Miki"
+        },
+        {
+            "categoria": "Romance",
+            "descricao": "Anime original de romance da GEKI. Nome provisório — edite em epg/grade.json.",
+            "fim": "12:00",
+            "inicio": "10:00",
+            "titulo": "Entre Olhares e Segredos"
+        },
+        {
+            "categoria": "Animação",
+            "descricao": "Animação na hora do almoço. Nome provisório — edite em epg/grade.json.",
+            "fim": "14:00",
+            "inicio": "12:00",
+            "titulo": "GEKI Almoço Animado"
+        },
+        {
+            "categoria": "Animação",
+            "descricao": "Reprise das aventuras da Miki. Nome provisório — edite em epg/grade.json.",
+            "fim": "16:00",
+            "inicio": "14:00",
+            "titulo": "Miki (reprise)"
+        },
+        {
+            "categoria": "Infantil",
+            "descricao": "Desenhos da tarde na GEKI. Nome provisório — edite em epg/grade.json.",
+            "fim": "18:00",
+            "inicio": "16:00",
+            "titulo": "GEKI Kids"
+        },
+        {
+            "categoria": "Romance",
+            "descricao": "Anime original de romance no começo da noite. Nome provisório — edite em epg/grade.json.",
+            "fim": "20:00",
+            "inicio": "18:00",
+            "titulo": "Entre Olhares e Segredos"
+        },
+        {
+            "categoria": "Animação",
+            "descricao": "Episódio 1 de Squall, desenho de hyu, no horário nobre da GEKI.",
+            "fim": "22:00",
+            "inicio": "20:00",
+            "titulo": "Squall — Episódio 1"
+        },
+        {
+            "categoria": "Romance",
+            "descricao": "Romance para fechar o dia na GEKI. Nome provisório — edite em epg/grade.json.",
+            "fim": "24:00",
+            "inicio": "22:00",
+            "titulo": "GEKI Romance da Noite"
+        }
+    ]
+}
