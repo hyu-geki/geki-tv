@@ -14,7 +14,7 @@ if [ -n "${PUBLIC_URL:-}" ]; then
   PUBLIC_URL="${PUBLIC_URL%/}"
   cat > /app/public/playlist.m3u <<EOF
 #EXTM3U url-tvg="${PUBLIC_URL}/epg.xml" x-tvg-url="${PUBLIC_URL}/epg.xml"
-#EXTINF:-1 tvg-id="geki" tvg-name="GEKI" tvg-logo="${PUBLIC_URL}/logo-geki.jpg" group-title="Animação",GEKI ゲキ
+#EXTINF:-1 tvg-id="geki" tvg-name="GEKI" tvg-logo="${PUBLIC_URL}/logo-geki.png" group-title="Animação",GEKI ゲキ
 ${PUBLIC_URL}/hls/${STREAM_KEY}.m3u8
 EOF
   echo "[geki] playlist.m3u gerada para ${PUBLIC_URL}"

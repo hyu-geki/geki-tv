@@ -7,6 +7,8 @@ set -u
 STREAM_KEY="${STREAM_KEY:-geki}"
 VIDEO_DIR="${VIDEO_DIR:-/app/videos}"
 VIDEO_URL="${VIDEO_URL:-}"
+# Marca d'água (logo transparente) no canto superior direito, igual canal de TV.
+LOGO_FILE="${LOGO_FILE:-/app/logo-geki.png}"
 RTMP_URL="rtmp://127.0.0.1:1935/live/${STREAM_KEY}"
 LIST_FILE="/tmp/geki-playlist.txt"
 
@@ -41,9 +43,22 @@ while true; do
   echo "[geki-loop] Transmitindo para $RTMP_URL"
 
   # -re = velocidade real (igual TV). Reencoda para 720p p/ padronizar os vídeos.
+  # Marca d'água: logo transparente de 140px no canto superior direito,
+  # com leve transparência (85% de opacidade), igual canal de TV.
+  if [ -f "$LOGO_FILE" ]; then
+    LOGO_ARGS=(-loop 1 -framerate 30 -i "$LOGO_FILE")
+    FILTER="[0:v]scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30[base];[1:v]scale=140:-1,format=rgba,colorchannelmixer=aa=0.85[logo];[base][logo]overlay=W-w-24:24,format=yuv420p[v]"
+  else
+    echo "[geki-loop] Logo não encontrada em $LOGO_FILE — transmitindo sem marca d'água"
+    LOGO_ARGS=()
+    FILTER="[0:v]scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p[v]"
+  fi
+
   ffmpeg -hide_banner -loglevel warning \
     "${INPUT_ARGS[@]}" \
-    -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p" \
+    "${LOGO_ARGS[@]}" \
+    -filter_complex "$FILTER" \
+    -map "[v]" -map "0:a?" \
     -c:v libx264 -preset veryfast -b:v 2500k -maxrate 2500k -bufsize 5000k \
     -g 60 -keyint_min 60 -sc_threshold 0 \
     -c:a aac -b:a 128k -ar 44100 -ac 2 \

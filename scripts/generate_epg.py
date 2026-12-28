@@ -51,7 +51,7 @@ def main():
         sys.exit("epg/grade.json sem programas — adicione pelo menos um.")
 
     # Logo: caminho relativo vira link completo se PUBLIC_URL estiver definida
-    logo = canal.get("logo", "/logo-geki.jpg")
+    logo = canal.get("logo", "/logo-geki.png")
     if logo.startswith("/") and args.public_url:
         logo = args.public_url.rstrip("/") + logo
 
