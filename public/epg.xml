@@ -2,486 +2,486 @@
 <tv generator-info-name="GEKI TV EPG">
   <channel id="geki">
     <display-name lang="pt">GEKI ゲキ</display-name>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </channel>
   <programme start="20261227000000 -0300" stop="20261227060000 -0300" channel="geki">
     <title lang="pt">GEKI Madrugada Anime</title>
     <desc lang="pt">Programação provisória da madrugada. Troque este nome e esta descrição no arquivo epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261227060000 -0300" stop="20261227080000 -0300" channel="geki">
     <title lang="pt">GEKI Kids</title>
     <desc lang="pt">Desenhos para começar o dia na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Infantil</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261227080000 -0300" stop="20261227100000 -0300" channel="geki">
     <title lang="pt">Miki</title>
     <desc lang="pt">A Miki, personagem original de cabelo rosa, nas manhãs da GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261227100000 -0300" stop="20261227120000 -0300" channel="geki">
     <title lang="pt">Entre Olhares e Segredos</title>
     <desc lang="pt">Anime original de romance da GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261227120000 -0300" stop="20261227140000 -0300" channel="geki">
     <title lang="pt">GEKI Almoço Animado</title>
     <desc lang="pt">Animação na hora do almoço. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261227140000 -0300" stop="20261227160000 -0300" channel="geki">
     <title lang="pt">Miki (reprise)</title>
     <desc lang="pt">Reprise das aventuras da Miki. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261227160000 -0300" stop="20261227180000 -0300" channel="geki">
     <title lang="pt">GEKI Kids</title>
     <desc lang="pt">Desenhos da tarde na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Infantil</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261227180000 -0300" stop="20261227200000 -0300" channel="geki">
     <title lang="pt">Entre Olhares e Segredos</title>
     <desc lang="pt">Anime original de romance no começo da noite. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261227200000 -0300" stop="20261227220000 -0300" channel="geki">
     <title lang="pt">Squall — Episódio 1</title>
     <desc lang="pt">Episódio 1 de Squall, desenho de hyu, no horário nobre da GEKI.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261227220000 -0300" stop="20261228000000 -0300" channel="geki">
     <title lang="pt">GEKI Romance da Noite</title>
     <desc lang="pt">Romance para fechar o dia na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261228000000 -0300" stop="20261228060000 -0300" channel="geki">
     <title lang="pt">GEKI Madrugada Anime</title>
     <desc lang="pt">Programação provisória da madrugada. Troque este nome e esta descrição no arquivo epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261228060000 -0300" stop="20261228080000 -0300" channel="geki">
     <title lang="pt">GEKI Kids</title>
     <desc lang="pt">Desenhos para começar o dia na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Infantil</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261228080000 -0300" stop="20261228100000 -0300" channel="geki">
     <title lang="pt">Miki</title>
     <desc lang="pt">A Miki, personagem original de cabelo rosa, nas manhãs da GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261228100000 -0300" stop="20261228120000 -0300" channel="geki">
     <title lang="pt">Entre Olhares e Segredos</title>
     <desc lang="pt">Anime original de romance da GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261228120000 -0300" stop="20261228140000 -0300" channel="geki">
     <title lang="pt">GEKI Almoço Animado</title>
     <desc lang="pt">Animação na hora do almoço. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261228140000 -0300" stop="20261228160000 -0300" channel="geki">
     <title lang="pt">Miki (reprise)</title>
     <desc lang="pt">Reprise das aventuras da Miki. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261228160000 -0300" stop="20261228180000 -0300" channel="geki">
     <title lang="pt">GEKI Kids</title>
     <desc lang="pt">Desenhos da tarde na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Infantil</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261228180000 -0300" stop="20261228200000 -0300" channel="geki">
     <title lang="pt">Entre Olhares e Segredos</title>
     <desc lang="pt">Anime original de romance no começo da noite. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261228200000 -0300" stop="20261228220000 -0300" channel="geki">
     <title lang="pt">Squall — Episódio 1</title>
     <desc lang="pt">Episódio 1 de Squall, desenho de hyu, no horário nobre da GEKI.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261228220000 -0300" stop="20261229000000 -0300" channel="geki">
     <title lang="pt">GEKI Romance da Noite</title>
     <desc lang="pt">Romance para fechar o dia na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261229000000 -0300" stop="20261229060000 -0300" channel="geki">
     <title lang="pt">GEKI Madrugada Anime</title>
     <desc lang="pt">Programação provisória da madrugada. Troque este nome e esta descrição no arquivo epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261229060000 -0300" stop="20261229080000 -0300" channel="geki">
     <title lang="pt">GEKI Kids</title>
     <desc lang="pt">Desenhos para começar o dia na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Infantil</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261229080000 -0300" stop="20261229100000 -0300" channel="geki">
     <title lang="pt">Miki</title>
     <desc lang="pt">A Miki, personagem original de cabelo rosa, nas manhãs da GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261229100000 -0300" stop="20261229120000 -0300" channel="geki">
     <title lang="pt">Entre Olhares e Segredos</title>
     <desc lang="pt">Anime original de romance da GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261229120000 -0300" stop="20261229140000 -0300" channel="geki">
     <title lang="pt">GEKI Almoço Animado</title>
     <desc lang="pt">Animação na hora do almoço. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261229140000 -0300" stop="20261229160000 -0300" channel="geki">
     <title lang="pt">Miki (reprise)</title>
     <desc lang="pt">Reprise das aventuras da Miki. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261229160000 -0300" stop="20261229180000 -0300" channel="geki">
     <title lang="pt">GEKI Kids</title>
     <desc lang="pt">Desenhos da tarde na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Infantil</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261229180000 -0300" stop="20261229200000 -0300" channel="geki">
     <title lang="pt">Entre Olhares e Segredos</title>
     <desc lang="pt">Anime original de romance no começo da noite. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261229200000 -0300" stop="20261229220000 -0300" channel="geki">
     <title lang="pt">Squall — Episódio 1</title>
     <desc lang="pt">Episódio 1 de Squall, desenho de hyu, no horário nobre da GEKI.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261229220000 -0300" stop="20261230000000 -0300" channel="geki">
     <title lang="pt">GEKI Romance da Noite</title>
     <desc lang="pt">Romance para fechar o dia na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261230000000 -0300" stop="20261230060000 -0300" channel="geki">
     <title lang="pt">GEKI Madrugada Anime</title>
     <desc lang="pt">Programação provisória da madrugada. Troque este nome e esta descrição no arquivo epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261230060000 -0300" stop="20261230080000 -0300" channel="geki">
     <title lang="pt">GEKI Kids</title>
     <desc lang="pt">Desenhos para começar o dia na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Infantil</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261230080000 -0300" stop="20261230100000 -0300" channel="geki">
     <title lang="pt">Miki</title>
     <desc lang="pt">A Miki, personagem original de cabelo rosa, nas manhãs da GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261230100000 -0300" stop="20261230120000 -0300" channel="geki">
     <title lang="pt">Entre Olhares e Segredos</title>
     <desc lang="pt">Anime original de romance da GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261230120000 -0300" stop="20261230140000 -0300" channel="geki">
     <title lang="pt">GEKI Almoço Animado</title>
     <desc lang="pt">Animação na hora do almoço. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261230140000 -0300" stop="20261230160000 -0300" channel="geki">
     <title lang="pt">Miki (reprise)</title>
     <desc lang="pt">Reprise das aventuras da Miki. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261230160000 -0300" stop="20261230180000 -0300" channel="geki">
     <title lang="pt">GEKI Kids</title>
     <desc lang="pt">Desenhos da tarde na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Infantil</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261230180000 -0300" stop="20261230200000 -0300" channel="geki">
     <title lang="pt">Entre Olhares e Segredos</title>
     <desc lang="pt">Anime original de romance no começo da noite. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261230200000 -0300" stop="20261230220000 -0300" channel="geki">
     <title lang="pt">Squall — Episódio 1</title>
     <desc lang="pt">Episódio 1 de Squall, desenho de hyu, no horário nobre da GEKI.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261230220000 -0300" stop="20261231000000 -0300" channel="geki">
     <title lang="pt">GEKI Romance da Noite</title>
     <desc lang="pt">Romance para fechar o dia na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261231000000 -0300" stop="20261231060000 -0300" channel="geki">
     <title lang="pt">GEKI Madrugada Anime</title>
     <desc lang="pt">Programação provisória da madrugada. Troque este nome e esta descrição no arquivo epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261231060000 -0300" stop="20261231080000 -0300" channel="geki">
     <title lang="pt">GEKI Kids</title>
     <desc lang="pt">Desenhos para começar o dia na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Infantil</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261231080000 -0300" stop="20261231100000 -0300" channel="geki">
     <title lang="pt">Miki</title>
     <desc lang="pt">A Miki, personagem original de cabelo rosa, nas manhãs da GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261231100000 -0300" stop="20261231120000 -0300" channel="geki">
     <title lang="pt">Entre Olhares e Segredos</title>
     <desc lang="pt">Anime original de romance da GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261231120000 -0300" stop="20261231140000 -0300" channel="geki">
     <title lang="pt">GEKI Almoço Animado</title>
     <desc lang="pt">Animação na hora do almoço. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261231140000 -0300" stop="20261231160000 -0300" channel="geki">
     <title lang="pt">Miki (reprise)</title>
     <desc lang="pt">Reprise das aventuras da Miki. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261231160000 -0300" stop="20261231180000 -0300" channel="geki">
     <title lang="pt">GEKI Kids</title>
     <desc lang="pt">Desenhos da tarde na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Infantil</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261231180000 -0300" stop="20261231200000 -0300" channel="geki">
     <title lang="pt">Entre Olhares e Segredos</title>
     <desc lang="pt">Anime original de romance no começo da noite. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261231200000 -0300" stop="20261231220000 -0300" channel="geki">
     <title lang="pt">Squall — Episódio 1</title>
     <desc lang="pt">Episódio 1 de Squall, desenho de hyu, no horário nobre da GEKI.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20261231220000 -0300" stop="20270101000000 -0300" channel="geki">
     <title lang="pt">GEKI Romance da Noite</title>
     <desc lang="pt">Romance para fechar o dia na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270101000000 -0300" stop="20270101060000 -0300" channel="geki">
     <title lang="pt">GEKI Madrugada Anime</title>
     <desc lang="pt">Programação provisória da madrugada. Troque este nome e esta descrição no arquivo epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270101060000 -0300" stop="20270101080000 -0300" channel="geki">
     <title lang="pt">GEKI Kids</title>
     <desc lang="pt">Desenhos para começar o dia na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Infantil</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270101080000 -0300" stop="20270101100000 -0300" channel="geki">
     <title lang="pt">Miki</title>
     <desc lang="pt">A Miki, personagem original de cabelo rosa, nas manhãs da GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270101100000 -0300" stop="20270101120000 -0300" channel="geki">
     <title lang="pt">Entre Olhares e Segredos</title>
     <desc lang="pt">Anime original de romance da GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270101120000 -0300" stop="20270101140000 -0300" channel="geki">
     <title lang="pt">GEKI Almoço Animado</title>
     <desc lang="pt">Animação na hora do almoço. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270101140000 -0300" stop="20270101160000 -0300" channel="geki">
     <title lang="pt">Miki (reprise)</title>
     <desc lang="pt">Reprise das aventuras da Miki. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270101160000 -0300" stop="20270101180000 -0300" channel="geki">
     <title lang="pt">GEKI Kids</title>
     <desc lang="pt">Desenhos da tarde na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Infantil</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270101180000 -0300" stop="20270101200000 -0300" channel="geki">
     <title lang="pt">Entre Olhares e Segredos</title>
     <desc lang="pt">Anime original de romance no começo da noite. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270101200000 -0300" stop="20270101220000 -0300" channel="geki">
     <title lang="pt">Squall — Episódio 1</title>
     <desc lang="pt">Episódio 1 de Squall, desenho de hyu, no horário nobre da GEKI.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270101220000 -0300" stop="20270102000000 -0300" channel="geki">
     <title lang="pt">GEKI Romance da Noite</title>
     <desc lang="pt">Romance para fechar o dia na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270102000000 -0300" stop="20270102060000 -0300" channel="geki">
     <title lang="pt">GEKI Madrugada Anime</title>
     <desc lang="pt">Programação provisória da madrugada. Troque este nome e esta descrição no arquivo epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270102060000 -0300" stop="20270102080000 -0300" channel="geki">
     <title lang="pt">GEKI Kids</title>
     <desc lang="pt">Desenhos para começar o dia na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Infantil</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270102080000 -0300" stop="20270102100000 -0300" channel="geki">
     <title lang="pt">Miki</title>
     <desc lang="pt">A Miki, personagem original de cabelo rosa, nas manhãs da GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270102100000 -0300" stop="20270102120000 -0300" channel="geki">
     <title lang="pt">Entre Olhares e Segredos</title>
     <desc lang="pt">Anime original de romance da GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270102120000 -0300" stop="20270102140000 -0300" channel="geki">
     <title lang="pt">GEKI Almoço Animado</title>
     <desc lang="pt">Animação na hora do almoço. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270102140000 -0300" stop="20270102160000 -0300" channel="geki">
     <title lang="pt">Miki (reprise)</title>
     <desc lang="pt">Reprise das aventuras da Miki. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270102160000 -0300" stop="20270102180000 -0300" channel="geki">
     <title lang="pt">GEKI Kids</title>
     <desc lang="pt">Desenhos da tarde na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Infantil</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270102180000 -0300" stop="20270102200000 -0300" channel="geki">
     <title lang="pt">Entre Olhares e Segredos</title>
     <desc lang="pt">Anime original de romance no começo da noite. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270102200000 -0300" stop="20270102220000 -0300" channel="geki">
     <title lang="pt">Squall — Episódio 1</title>
     <desc lang="pt">Episódio 1 de Squall, desenho de hyu, no horário nobre da GEKI.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270102220000 -0300" stop="20270103000000 -0300" channel="geki">
     <title lang="pt">GEKI Romance da Noite</title>
     <desc lang="pt">Romance para fechar o dia na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270103000000 -0300" stop="20270103060000 -0300" channel="geki">
     <title lang="pt">GEKI Madrugada Anime</title>
     <desc lang="pt">Programação provisória da madrugada. Troque este nome e esta descrição no arquivo epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270103060000 -0300" stop="20270103080000 -0300" channel="geki">
     <title lang="pt">GEKI Kids</title>
     <desc lang="pt">Desenhos para começar o dia na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Infantil</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270103080000 -0300" stop="20270103100000 -0300" channel="geki">
     <title lang="pt">Miki</title>
     <desc lang="pt">A Miki, personagem original de cabelo rosa, nas manhãs da GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270103100000 -0300" stop="20270103120000 -0300" channel="geki">
     <title lang="pt">Entre Olhares e Segredos</title>
     <desc lang="pt">Anime original de romance da GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270103120000 -0300" stop="20270103140000 -0300" channel="geki">
     <title lang="pt">GEKI Almoço Animado</title>
     <desc lang="pt">Animação na hora do almoço. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270103140000 -0300" stop="20270103160000 -0300" channel="geki">
     <title lang="pt">Miki (reprise)</title>
     <desc lang="pt">Reprise das aventuras da Miki. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270103160000 -0300" stop="20270103180000 -0300" channel="geki">
     <title lang="pt">GEKI Kids</title>
     <desc lang="pt">Desenhos da tarde na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Infantil</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270103180000 -0300" stop="20270103200000 -0300" channel="geki">
     <title lang="pt">Entre Olhares e Segredos</title>
     <desc lang="pt">Anime original de romance no começo da noite. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270103200000 -0300" stop="20270103220000 -0300" channel="geki">
     <title lang="pt">Squall — Episódio 1</title>
     <desc lang="pt">Episódio 1 de Squall, desenho de hyu, no horário nobre da GEKI.</desc>
     <category lang="pt">Animação</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
   <programme start="20270103220000 -0300" stop="20270104000000 -0300" channel="geki">
     <title lang="pt">GEKI Romance da Noite</title>
     <desc lang="pt">Romance para fechar o dia na GEKI. Nome provisório — edite em epg/grade.json.</desc>
     <category lang="pt">Romance</category>
-    <icon src="/logo-geki.jpg" />
+    <icon src="/logo-geki.png" />
   </programme>
 </tv>
