@@ -29,8 +29,11 @@ rtmp {
             # HLS: gera /hls/<chave>.m3u8 servido pelo HTTP abaixo
             hls on;
             hls_path /tmp/hls;
-            hls_fragment 4s;
-            hls_playlist_length 40s;
+            # Fragmento de 6s = 3 GOPs de 2s (keyframe a cada 2s no
+            # loop.sh). O corte só acontece em keyframe, então fragmento
+            # múltiplo do GOP sai certinho, sem esticar e travar o player.
+            hls_fragment 6s;
+            hls_playlist_length 60s;
             hls_continuous on;
             hls_cleanup on;
         }
