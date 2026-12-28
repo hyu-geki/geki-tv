@@ -2,7 +2,7 @@
     "_comentario": "GRADE DO EPG DA GEKI TV — troque os nomes, horários e descrições do jeito que você quiser. Os horários usam o formato 24h (HH:MM) e a grade se repete todo dia. Depois de editar, faça um novo deploy/restart no Railway para o epg.xml ser gerado de novo.",
     "canal": {
         "id": "geki",
-        "logo": "/logo-geki.jpg",
+        "logo": "/logo-geki.png",
         "nome": "GEKI ゲキ"
     },
     "dias_gerados": 7,
