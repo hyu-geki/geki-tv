@@ -1,0 +1,7 @@
+# Vídeos grandes não vão pro GitHub (limite de 100 MB por arquivo).
+# Coloque os .mp4 em videos/ só na hora do deploy, ou use Git LFS / volume do Railway.
+videos/*.mp4
+videos/*.mkv
+videos/*.mov
+videos/*.webm
+.env

@@ -1,0 +1,98 @@
+# GEKI TV — Nginx com módulo RTMP
+# ${PORT} e ${STREAM_KEY} são substituídos na inicialização (entrypoint.sh)
+load_module /usr/lib/nginx/modules/ngx_rtmp_module.so;
+
+user nginx;
+worker_processes 1;
+pid /run/nginx/nginx.pid;
+error_log /dev/stderr warn;
+
+events {
+    worker_connections 1024;
+}
+
+rtmp {
+    server {
+        listen 1935;
+        chunk_size 4096;
+
+        application live {
+            live on;
+            record off;
+
+            # Só aceita publicação local (o loop ffmpeg roda no mesmo container).
+            # Para transmitir de fora (OBS etc.), libere seu IP aqui.
+            allow publish 127.0.0.1;
+            deny publish all;
+            allow play all;
+
+            # HLS: gera /hls/<chave>.m3u8 servido pelo HTTP abaixo
+            hls on;
+            hls_path /tmp/hls;
+            hls_fragment 4s;
+            hls_playlist_length 40s;
+            hls_continuous on;
+            hls_cleanup on;
+        }
+    }
+}
+
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+    access_log /dev/stdout;
+    sendfile on;
+
+    types {
+        application/vnd.apple.mpegurl m3u8;
+        video/mp2t ts;
+        audio/x-mpegurl m3u;
+    }
+
+    server {
+        listen ${PORT};
+        server_name _;
+
+        # Página player
+        location / {
+            root /app/public;
+            index index.html;
+            try_files $uri $uri/ =404;
+        }
+
+        # Stream HLS (o link que vai pra TV / app de IPTV)
+        location /hls/ {
+            types {
+                application/vnd.apple.mpegurl m3u8;
+                video/mp2t ts;
+            }
+            root /tmp;
+            add_header Cache-Control no-cache;
+            add_header Access-Control-Allow-Origin *;
+            add_header Access-Control-Allow-Methods 'GET, OPTIONS';
+        }
+
+        # Playlist pronta pra app de IPTV (gerada no entrypoint se PUBLIC_URL existir)
+        location = /playlist.m3u {
+            root /app/public;
+            default_type audio/x-mpegurl;
+            add_header Content-Disposition 'attachment; filename="geki.m3u"';
+        }
+
+        # EPG / guia de programação em XMLTV (gerado de epg/grade.json)
+        location = /epg.xml {
+            root /app/public;
+            default_type application/xml;
+            charset utf-8;
+            add_header Cache-Control "public, max-age=3600";
+            add_header Access-Control-Allow-Origin *;
+            add_header Access-Control-Allow-Methods 'GET, OPTIONS';
+        }
+
+        location = /healthz {
+            access_log off;
+            default_type text/plain;
+            return 200 "ok\n";
+        }
+    }
+}
