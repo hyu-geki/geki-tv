@@ -46,10 +46,12 @@ http {
     access_log /dev/stdout;
     sendfile on;
 
+    # .m3u (playlist de canais) e .m3u8 (HLS) com o mesmo tipo que os
+    # apps de IPTV esperam; audio/x-mpegurl faz alguns apps ignorarem
+    # a lista ou tratarem o canal como áudio.
     types {
-        application/vnd.apple.mpegurl m3u8;
+        application/vnd.apple.mpegurl m3u m3u8;
         video/mp2t ts;
-        audio/x-mpegurl m3u;
     }
 
     server {
@@ -66,9 +68,10 @@ http {
         # Stream HLS (o link que vai pra TV / app de IPTV)
         location /hls/ {
             types {
-                application/vnd.apple.mpegurl m3u8;
+                application/vnd.apple.mpegurl m3u m3u8;
                 video/mp2t ts;
             }
+            default_type application/vnd.apple.mpegurl;
             root /tmp;
             add_header Cache-Control no-cache;
             add_header Access-Control-Allow-Origin *;
@@ -76,10 +79,20 @@ http {
         }
 
         # Playlist pronta pra app de IPTV (gerada no entrypoint se PUBLIC_URL existir)
+        # Sem Content-Disposition attachment: com attachment alguns apps
+        # baixam o arquivo em vez de ler a lista de canais.
         location = /playlist.m3u {
             root /app/public;
-            default_type audio/x-mpegurl;
-            add_header Content-Disposition 'attachment; filename="geki.m3u"';
+            types {
+                application/vnd.apple.mpegurl m3u m3u8;
+            }
+            default_type application/vnd.apple.mpegurl;
+            # Nome do canal/grupo tem acento e japonês (GEKI ゲキ, Animação)
+            charset utf-8;
+            charset_types application/vnd.apple.mpegurl;
+            add_header Cache-Control no-cache;
+            add_header Access-Control-Allow-Origin *;
+            add_header Access-Control-Allow-Methods 'GET, OPTIONS';
         }
 
         # EPG / guia de programação em XMLTV (gerado de epg/grade.json)
