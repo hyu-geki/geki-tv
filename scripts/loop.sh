@@ -24,6 +24,42 @@ COMBINED_SIG_FILE="${COMBINED_SIG_FILE:-/tmp/geki-comerciais.sig}"
 SHORT_THRESHOLD_SECS="${SHORT_THRESHOLD_SECS:-300}"   # grade < 5min = curta
 COMBINED_TARGET_SECS="${COMBINED_TARGET_SECS:-600}"   # arquivo final ~10min
 
+# Codificação única de TODOS os modos (remoto, local e comerciais), para
+# máxima compatibilidade com app de IPTV / decodificador de hardware de TV
+# (que mostra tela preta com stream que o navegador toca de boa):
+# - H.264 Main@4.0 explícito: sem deixar o x264 escolher High sozinho;
+# - sem B-frames (-bf 0): sem reordenação de frames, que alguns
+#   decodificadores baratos e o HLS do nginx-rtmp tratam mal;
+# - yuv420p 8-bit, 720p30 CFR, SAR 1:1 (setsar nos filtros);
+# - cor BT.709 limitada explícita (VUI do x264 + tags): fonte SD vinha
+#   com matriz smpte170m em 720p, combinação que TV pode recusar;
+# - keyframe a cada 2s: o Nginx só corta fragmento HLS em keyframe,
+#   então sem isso o fragmento estica (já vimos 50s) e o player trava.
+#   -g/-keyint_min/-sc_threshold fixam o GOP em frames e
+#   -force_key_frames garante o corte por TEMPO mesmo se os timestamps
+#   da fonte vierem irregulares.
+VIDEO_ENC_ARGS=(
+  -c:v libx264 -profile:v main -level:v 4.0 -pix_fmt yuv420p
+  -preset veryfast -bf 0
+  -x264-params "colorprim=bt709:transfer=bt709:colormatrix=bt709"
+  -b:v 2500k -maxrate 2500k -bufsize 5000k
+  -color_range tv -color_primaries bt709 -color_trc bt709 -colorspace bt709
+  -r 30 -fps_mode cfr
+  -g 60 -keyint_min 60 -sc_threshold 0
+  -force_key_frames "expr:gte(t,n_forced*2)"
+)
+# AAC-LC explícito (não deixar o padrão implícito), 128k, 44.1kHz, estéreo.
+AUDIO_ENC_ARGS=(-c:a aac -profile:a aac_low -b:a 128k -ar 44100 -ac 2)
+# Áudio com timestamps zerados e contínuos: async corrige deriva/furos da
+# fonte e first_pts=0 alinha o início com o vídeo (setpts=N/(30*TB)).
+AUDIO_FILTER="aresample=44100:async=1:first_pts=0,asetpts=N/SR/TB"
+# Base de vídeo normalizada: desentrelaça só se a fonte for entrelaçada,
+# escala/pad para 1280x720 com dimensões pares, SAR 1:1, 30fps e
+# timestamps contínuos a partir de zero pelo número do frame — fonte do
+# Drive pode vir com start_time deslocado ou timestamps irregulares, e
+# isso vira tela preta em player que espera sincronia desde o início.
+VIDEO_BASE_FILTER="yadif=deint=interlaced,scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,setpts=N/(30*TB)"
+
 # Transmite UM vídeo (URL remota ou arquivo local) do início ao fim.
 # -re = velocidade real (igual TV). Reencoda para 720p30 p/ padronizar.
 play_one() {
@@ -34,30 +70,26 @@ play_one() {
   # com leve transparência (85% de opacidade), igual canal de TV.
   if [ -f "$LOGO_FILE" ]; then
     LOGO_ARGS=(-loop 1 -framerate 30 -i "$LOGO_FILE")
-    FILTER="[0:v]scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30[base];[1:v]scale=140:-1,format=rgba,colorchannelmixer=aa=0.85[logo];[base][logo]overlay=W-w-24:24:eof_action=endall,format=yuv420p[v]"
+    FILTER="[0:v]${VIDEO_BASE_FILTER}[base];[1:v]scale=140:-1,format=rgba,colorchannelmixer=aa=0.85[logo];[base][logo]overlay=W-w-24:24:eof_action=endall,setpts=N/(30*TB),format=yuv420p[v]"
   else
     echo "[geki-loop] Logo não encontrada em $LOGO_FILE — transmitindo sem marca d'água"
     LOGO_ARGS=()
-    FILTER="[0:v]scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p[v]"
+    FILTER="[0:v]${VIDEO_BASE_FILTER},format=yuv420p[v]"
   fi
 
   # -map "0:a:0?" = só a primeira faixa de áudio, se houver. Vídeo com
   # dois áudios (ex.: dublado + original) não quebra a transmissão.
-  # Keyframe a cada 2s (30fps => GOP de 60): o Nginx só corta fragmento
-  # HLS em keyframe, então sem isso o fragmento estica (já vimos 50s) e
-  # o player trava. -g/-keyint_min/-sc_threshold fixam o GOP em frames e
-  # -force_key_frames garante o corte por TEMPO mesmo se os timestamps
-  # da fonte vierem irregulares. -r 30 + fps_mode cfr mantêm saída CFR.
+  # +genpts gera PTS onde a fonte remota não traz; avoid_negative_ts
+  # garante que o FLV/RTMP comece em zero, sem timestamp negativo.
   ffmpeg -hide_banner -loglevel warning \
-    -re -i "$src" \
+    -fflags +genpts -re -i "$src" \
     "${LOGO_ARGS[@]}" \
     -filter_complex "$FILTER" \
     -map "[v]" -map "0:a:0?" \
-    -c:v libx264 -preset veryfast -b:v 2500k -maxrate 2500k -bufsize 5000k \
-    -r 30 -fps_mode cfr \
-    -g 60 -keyint_min 60 -sc_threshold 0 \
-    -force_key_frames "expr:gte(t,n_forced*2)" \
-    -c:a aac -b:a 128k -ar 44100 -ac 2 \
+    -filter:a "$AUDIO_FILTER" \
+    "${VIDEO_ENC_ARGS[@]}" \
+    "${AUDIO_ENC_ARGS[@]}" \
+    -avoid_negative_ts make_zero -max_muxing_queue_size 1024 \
     -f flv "$RTMP_URL"
 }
 
@@ -85,7 +117,7 @@ build_combined() {
     durations+=("$dur")
     total=$((total + dur))
     inputs+=(-i "${files[$i]}")
-    filter+="[$i:v]scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30,setsar=1,trim=duration=$dur,setpts=PTS-STARTPTS[v$i];"
+    filter+="[$i:v]yadif=deint=interlaced,scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,trim=duration=$dur,setpts=N/(30*TB)[v$i];"
     if has_audio "${files[$i]}"; then
       filter+="[$i:a:0]aresample=44100,apad,atrim=0:$dur,asetpts=PTS-STARTPTS[a$i];"
     else
@@ -96,9 +128,9 @@ build_combined() {
   filter+="${concat_in}concat=n=$n:v=1:a=1[vcat][acat]"
   if [ -f "$LOGO_FILE" ]; then
     inputs+=(-loop 1 -framerate 30 -i "$LOGO_FILE")
-    filter+=";[$n:v]scale=140:-1,format=rgba,colorchannelmixer=aa=0.85[logo];[vcat][logo]overlay=W-w-24:24:eof_action=endall,format=yuv420p[vout]"
+    filter+=";[$n:v]scale=140:-1,format=rgba,colorchannelmixer=aa=0.85[logo];[vcat][logo]overlay=W-w-24:24:eof_action=endall,setpts=N/(30*TB),format=yuv420p[vout]"
   else
-    filter+=";[vcat]format=yuv420p[vout]"
+    filter+=";[vcat]setpts=N/(30*TB),format=yuv420p[vout]"
   fi
 
   local cycle="/tmp/geki-ciclo.mp4"
@@ -107,11 +139,9 @@ build_combined() {
     "${inputs[@]}" \
     -filter_complex "$filter" \
     -map "[vout]" -map "[acat]" \
-    -c:v libx264 -preset veryfast -b:v 2500k -maxrate 2500k -bufsize 5000k \
-    -r 30 -fps_mode cfr \
-    -g 60 -keyint_min 60 -sc_threshold 0 \
-    -force_key_frames "expr:gte(t,n_forced*2)" \
-    -c:a aac -b:a 128k -ar 44100 -ac 2 \
+    "${VIDEO_ENC_ARGS[@]}" \
+    "${AUDIO_ENC_ARGS[@]}" \
+    -avoid_negative_ts make_zero -max_muxing_queue_size 1024 \
     -movflags +faststart "$cycle.tmp.mp4" || return 1
   mv "$cycle.tmp.mp4" "$cycle"
 
@@ -135,14 +165,16 @@ build_combined() {
 # A marca d'água já está embutida no arquivo.
 play_combined() {
   echo "[geki-loop] Tocando comerciais em loop: $COMBINED_FILE"
+  # setpts=N/(30*TB) mantém os timestamps contínuos entre as voltas do
+  # -stream_loop (o N não reinicia), sem reconectar no RTMP.
   ffmpeg -hide_banner -loglevel warning \
-    -stream_loop -1 -re -i "$COMBINED_FILE" \
+    -fflags +genpts -stream_loop -1 -re -i "$COMBINED_FILE" \
     -map "0:v:0" -map "0:a:0?" \
-    -c:v libx264 -preset veryfast -b:v 2500k -maxrate 2500k -bufsize 5000k \
-    -r 30 -fps_mode cfr \
-    -g 60 -keyint_min 60 -sc_threshold 0 \
-    -force_key_frames "expr:gte(t,n_forced*2)" \
-    -c:a aac -b:a 128k -ar 44100 -ac 2 \
+    -filter:v "setsar=1,setpts=N/(30*TB),format=yuv420p" \
+    -filter:a "$AUDIO_FILTER" \
+    "${VIDEO_ENC_ARGS[@]}" \
+    "${AUDIO_ENC_ARGS[@]}" \
+    -avoid_negative_ts make_zero -max_muxing_queue_size 1024 \
     -f flv "$RTMP_URL"
 }
 
