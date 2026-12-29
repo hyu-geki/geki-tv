@@ -34,7 +34,8 @@
   #botao-play .rotulo { font-size:19px; font-weight:700; letter-spacing:1px;
                         text-shadow:0 2px 8px rgba(0,0,0,.8); }
   /* Botão de som: o autoplay começa mudo (regra do Chrome) */
-  #botao-som { position:absolute; right:12px; bottom:52px; display:none;
+  #botao-som { position:absolute; right:12px; bottom:52px; display:none; z-index:5;
+               min-height:44px; touch-action:manipulation;
                background:rgba(0,0,0,.72); color:#fff; border:1px solid #555;
                border-radius:999px; padding:9px 16px; font:inherit; font-size:14px;
                cursor:pointer; }
@@ -106,9 +107,53 @@
   function mostrarBotaoPlay() { botaoPlay.classList.add('visivel'); }
   function esconderBotaoPlay() { botaoPlay.classList.remove('visivel'); }
 
+  function somAtivo() {
+    return !video.muted && video.volume > 0 && !video.paused;
+  }
+
   function atualizarBotaoSom() {
-    var mostrar = jaTocou && !video.paused && video.muted;
+    // O botão só some quando o som está ativo de verdade: desmutado,
+    // com volume e tocando. Se estiver pausado/mudo, ele continua na
+    // tela pra pessoa poder tocar de novo.
+    var mostrar = jaTocou && !somAtivo() &&
+                  !botaoPlay.classList.contains('visivel');
     botaoSom.classList.toggle('visivel', !!mostrar);
+  }
+
+  // Desmuta de verdade: tira o atributo muted (autoplay), zera o
+  // defaultMuted, põe volume no máximo e dá play direto no toque
+  // (sem passar pela trava do querTocar). Só esconde o botão depois
+  // que o som estiver ativo (ver atualizarBotaoSom/somAtivo).
+  function ativarSom() {
+    querTocar = true;
+    video.defaultMuted = false;
+    video.removeAttribute('muted');
+    video.muted = false;
+    video.volume = 1;
+    if (hls && hls.audioTracks && hls.audioTracks.length && hls.audioTrack < 0) {
+      try { hls.audioTrack = 0; } catch (e) { /* sem faixa selecionável */ }
+    }
+    var promessa;
+    try {
+      promessa = video.play();
+    } catch (e) {
+      mostrarStatus('Toque em Ativar som');
+      atualizarBotaoSom();
+      return;
+    }
+    if (promessa && promessa.then) {
+      promessa.then(function () {
+        // Reafirma após o play resolver: alguns navegadores restauram
+        // o muted do atributo quando a reprodução (re)começa.
+        video.muted = false;
+        video.volume = 1;
+        atualizarBotaoSom();
+      }).catch(function () {
+        mostrarStatus('Toque em Ativar som');
+        atualizarBotaoSom();
+      });
+    }
+    atualizarBotaoSom();
   }
 
   // Tenta tocar; se o navegador bloquear, mostra o botão grande.
@@ -215,15 +260,14 @@
   botaoPlay.addEventListener('click', function () {
     querTocar = true;
     esconderBotaoPlay();
-    video.muted = false;
     irParaAoVivo();
-    tentarTocar();
+    ativarSom();
   });
 
-  botaoSom.addEventListener('click', function () {
-    video.muted = false;
-    atualizarBotaoSom();
-    tentarTocar();
+  botaoSom.addEventListener('click', function (evento) {
+    evento.preventDefault();
+    evento.stopPropagation();
+    ativarSom();
   });
 
   video.addEventListener('playing', function () {
@@ -248,6 +292,7 @@
   video.addEventListener('play', function () {
     querTocar = true;
     esconderBotaoPlay();
+    atualizarBotaoSom();
   });
 
   video.addEventListener('volumechange', atualizarBotaoSom);
