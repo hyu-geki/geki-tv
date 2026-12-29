@@ -18,7 +18,28 @@
            animation:pulsa 1.4s infinite; }
   @keyframes pulsa { 50% { opacity:.25; } }
   main { width:min(960px,94vw); margin:20px auto; }
-  video { width:100%; aspect-ratio:16/9; background:#111; border-radius:12px; }
+  .player-wrap { position:relative; }
+  video { width:100%; aspect-ratio:16/9; background:#111; border-radius:12px; display:block; }
+  /* Botão grande de play: aparece se o autoplay for bloqueado */
+  #botao-play { position:absolute; inset:0; width:100%; height:100%;
+                display:none; flex-direction:column; align-items:center; justify-content:center;
+                gap:14px; background:rgba(0,0,0,.45); border:0; border-radius:12px;
+                color:#fff; cursor:pointer; font:inherit; }
+  #botao-play.visivel { display:flex; }
+  #botao-play .circulo { width:92px; height:92px; border-radius:50%;
+                         background:rgba(229,9,20,.92); display:flex;
+                         align-items:center; justify-content:center;
+                         box-shadow:0 6px 28px rgba(0,0,0,.6); }
+  #botao-play .circulo svg { width:40px; height:40px; fill:#fff; margin-left:6px; }
+  #botao-play .rotulo { font-size:19px; font-weight:700; letter-spacing:1px;
+                        text-shadow:0 2px 8px rgba(0,0,0,.8); }
+  /* Botão de som: o autoplay começa mudo (regra do Chrome) */
+  #botao-som { position:absolute; right:12px; bottom:52px; display:none;
+               background:rgba(0,0,0,.72); color:#fff; border:1px solid #555;
+               border-radius:999px; padding:9px 16px; font:inherit; font-size:14px;
+               cursor:pointer; }
+  #botao-som.visivel { display:block; }
+  #status { text-align:center; color:#bbb; font-size:14px; min-height:20px; margin-top:10px; }
   .links { text-align:center; padding:8px 16px 32px; color:#aaa; font-size:14px; line-height:2; }
   .links a { color:#fff; }
   code { background:#1a1a1a; padding:2px 8px; border-radius:6px; word-break:break-all; }
@@ -31,7 +52,18 @@
 </header>
 
 <main>
-  <video id="player" controls autoplay muted playsinline poster="logo-geki.jpg"></video>
+  <div class="player-wrap">
+    <video id="player" controls autoplay muted playsinline preload="auto"
+           poster="logo-geki.jpg"></video>
+    <button id="botao-play" type="button" aria-label="Assistir agora">
+      <span class="circulo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </span>
+      <span class="rotulo">Assistir agora</span>
+    </button>
+    <button id="botao-som" type="button">Ativar som</button>
+  </div>
+  <p id="status">Carregando o canal…</p>
 </main>
 
 <div class="links">
@@ -40,21 +72,234 @@
   <p>Ou baixe a playlist pronta: <a href="playlist.m3u">playlist.m3u</a></p>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <script>
+(function () {
+  'use strict';
+
   var src = location.origin + '/hls/geki.m3u8';
   document.getElementById('link-hls').textContent = src;
+
   var video = document.getElementById('player');
-  if (video.canPlayType('application/vnd.apple.mpegurl')) {
-    video.src = src; // Safari / iPhone / algumas TVs
-  } else if (window.Hls && Hls.isSupported()) {
-    var hls = new Hls({ liveSyncDurationCount: 3 });
-    hls.loadSource(src);
-    hls.attachMedia(video);
-    hls.on(Hls.Events.ERROR, function (_, data) {
-      if (data.fatal) setTimeout(function () { hls.loadSource(src); }, 5000);
-    });
+  var botaoPlay = document.getElementById('botao-play');
+  var botaoSom = document.getElementById('botao-som');
+  var status = document.getElementById('status');
+
+  var hls = null;
+  var usandoNativo = false;
+  var querTocar = true;       // intenção do usuário (não briga com o pause dele)
+  var jaTocou = false;
+  var tentativas = 0;
+  var timerRetry = null;
+  var ultimoTempo = -1;
+  var tempoParadoDesde = 0;
+
+  // Autoplay só é liberado mudo e inline no Chrome Android.
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.setAttribute('playsinline', '');
+  video.setAttribute('webkit-playsinline', '');
+
+  function mostrarStatus(texto) { status.textContent = texto; }
+
+  function mostrarBotaoPlay() { botaoPlay.classList.add('visivel'); }
+  function esconderBotaoPlay() { botaoPlay.classList.remove('visivel'); }
+
+  function atualizarBotaoSom() {
+    var mostrar = jaTocou && !video.paused && video.muted;
+    botaoSom.classList.toggle('visivel', !!mostrar);
   }
+
+  // Tenta tocar; se o navegador bloquear, mostra o botão grande.
+  function tentarTocar() {
+    if (!querTocar) return;
+    var promessa;
+    try {
+      promessa = video.play();
+    } catch (e) {
+      mostrarBotaoPlay();
+      return;
+    }
+    if (promessa && promessa.catch) {
+      promessa.catch(function () {
+        // Autoplay bloqueado: o toque no botão grande resolve.
+        if (video.paused) {
+          mostrarBotaoPlay();
+          mostrarStatus('Toque em Assistir agora');
+        }
+      });
+    }
+  }
+
+  function irParaAoVivo() {
+    try {
+      var alvo = null;
+      if (hls && isFinite(hls.liveSyncPosition)) {
+        alvo = hls.liveSyncPosition;
+      } else if (video.buffered.length) {
+        alvo = video.buffered.end(video.buffered.length - 1) - 6;
+      }
+      if (alvo !== null && alvo > 0 && Math.abs(video.currentTime - alvo) > 12) {
+        video.currentTime = alvo;
+      }
+    } catch (e) { /* sem buffer ainda; o retry cuida */ }
+  }
+
+  function agendarRetry(acao) {
+    if (timerRetry) return;
+    tentativas += 1;
+    var espera = Math.min(2000 * tentativas, 15000);
+    mostrarStatus('Reconectando ao canal…');
+    timerRetry = setTimeout(function () {
+      timerRetry = null;
+      acao();
+    }, espera);
+  }
+
+  function destruirHls() {
+    if (hls) {
+      try { hls.destroy(); } catch (e) { /* já destruído */ }
+      hls = null;
+    }
+  }
+
+  function iniciar() {
+    destruirHls();
+    usandoNativo = false;
+
+    // hls.js PRIMEIRO: no Chrome Android o canPlayType de HLS responde
+    // "maybe", o <video> aceita o .m3u8 e fica pausado em 0:00 sem tocar
+    // e sem erro — foi exatamente o que travou o player no celular.
+    // O caminho nativo fica só pra Safari/iPhone, onde não há MSE.
+    if (window.Hls && Hls.isSupported()) {
+      hls = new Hls({
+        enableWorker: true,
+        lowLatencyMode: false,
+        liveSyncDurationCount: 2,
+        liveMaxLatencyDurationCount: 5,
+        maxBufferLength: 30,
+        backBufferLength: 30,
+        manifestLoadingMaxRetry: 4,
+        levelLoadingMaxRetry: 4,
+        fragLoadingMaxRetry: 6
+      });
+      hls.loadSource(src);
+      hls.attachMedia(video);
+
+      hls.on(Hls.Events.MANIFEST_PARSED, function () {
+        tentarTocar();
+      });
+
+      hls.on(Hls.Events.ERROR, function (_, data) {
+        if (!data.fatal) return;
+        if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+          agendarRetry(function () { if (hls) hls.startLoad(); });
+        } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+          agendarRetry(function () { if (hls) hls.recoverMediaError(); });
+        } else {
+          agendarRetry(iniciar);
+        }
+      });
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      usandoNativo = true;
+      video.src = src;
+      video.load();
+      tentarTocar();
+    } else {
+      mostrarStatus('Este navegador não toca o canal. Use o link abaixo num app de IPTV.');
+    }
+  }
+
+  // Botão grande: toque do usuário libera play COM som.
+  botaoPlay.addEventListener('click', function () {
+    querTocar = true;
+    esconderBotaoPlay();
+    video.muted = false;
+    irParaAoVivo();
+    tentarTocar();
+  });
+
+  botaoSom.addEventListener('click', function () {
+    video.muted = false;
+    atualizarBotaoSom();
+    tentarTocar();
+  });
+
+  video.addEventListener('playing', function () {
+    jaTocou = true;
+    tentativas = 0;
+    tempoParadoDesde = 0;
+    esconderBotaoPlay();
+    mostrarStatus('Ao vivo');
+    atualizarBotaoSom();
+  });
+
+  video.addEventListener('canplay', function () {
+    if (querTocar && video.paused) tentarTocar();
+  });
+
+  video.addEventListener('pause', function () {
+    atualizarBotaoSom();
+    // Pause depois de já ter tocado = escolha do usuário; não força.
+    if (jaTocou) querTocar = false;
+  });
+
+  video.addEventListener('play', function () {
+    querTocar = true;
+    esconderBotaoPlay();
+  });
+
+  video.addEventListener('volumechange', atualizarBotaoSom);
+
+  video.addEventListener('error', function () {
+    if (usandoNativo) {
+      agendarRetry(function () {
+        video.removeAttribute('src');
+        video.load();
+        video.src = src;
+        video.load();
+        tentarTocar();
+      });
+    }
+  });
+
+  // Voltou pra aba/app: retoma e volta pra ponta ao vivo.
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && querTocar) {
+      irParaAoVivo();
+      if (video.paused) tentarTocar();
+    }
+  });
+
+  // Vigia anti-travamento: se o tempo não anda por 15s querendo tocar,
+  // pula pra ponta ao vivo; se continuar travado, recria o player.
+  setInterval(function () {
+    if (!querTocar || document.hidden) return;
+    if (video.paused) {
+      // Pausado sem ter tocado e sem botão na tela: tenta de novo.
+      if (!jaTocou && !botaoPlay.classList.contains('visivel')) tentarTocar();
+      return;
+    }
+    if (video.currentTime === ultimoTempo) {
+      if (!tempoParadoDesde) tempoParadoDesde = Date.now();
+      var paradoHa = Date.now() - tempoParadoDesde;
+      if (paradoHa > 15000) {
+        tempoParadoDesde = 0;
+        irParaAoVivo();
+        tentarTocar();
+        agendarRetry(function () {
+          if (video.currentTime === ultimoTempo) iniciar();
+        });
+      }
+    } else {
+      ultimoTempo = video.currentTime;
+      tempoParadoDesde = 0;
+    }
+  }, 5000);
+
+  iniciar();
+})();
 </script>
 </body>
 </html>
