@@ -9,9 +9,9 @@
     "fuso": "-0300",
     "programas": [
         {
-            "categoria": "Especial",
-            "descricao": "Programação especial de Ano Novo da GEKI TV. Feliz 2027!",
-            "titulo": "Programação Especial GEKI — Feliz 2027",
+            "categoria": "Animação",
+            "descricao": "Em breve na GEKI TV.",
+            "titulo": "Em breve",
             "inicio": "00:00",
             "fim": "03:00"
         },
@@ -79,9 +79,9 @@
             "titulo": "Squall — Episódio 1"
         },
         {
-            "categoria": "Especial",
-            "descricao": "Programação especial de Ano Novo da GEKI TV. Feliz 2027!",
-            "titulo": "Programação Especial GEKI — Feliz 2027",
+            "categoria": "Animação",
+            "descricao": "Em breve na GEKI TV.",
+            "titulo": "Em breve",
             "inicio": "22:00",
             "fim": "24:00"
         }
